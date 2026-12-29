@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:TagMySpool"
+        x:Class="TagMySpool.MainWindow" Title="TagMySpool"
+        Width="740" Height="540" CanResize="False" WindowStartupLocation="CenterScreen" Background="#171C26">
+  <Panel>
+    <Grid ColumnDefinitions="300,*">
+      <Border Background="#38000000" Padding="20">
+        <StackPanel VerticalAlignment="Center" Spacing="14">
+          <TextBlock Name="PreviewTitle" FontSize="11" FontWeight="Bold" LetterSpacing="2" HorizontalAlignment="Center" />
+          <local:Spool x:Name="PreviewSpool" />
+          <StackPanel Spacing="3">
+            <TextBlock Name="PreviewName" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" />
+            <TextBlock Name="PreviewMaterial" Classes="dim" HorizontalAlignment="Center" />
+            <TextBlock Name="PreviewHex" Classes="dim" FontSize="12" HorizontalAlignment="Center" />
+          </StackPanel>
+          <Grid Name="Details" ColumnDefinitions="Auto,*" ColumnSpacing="14" RowSpacing="5" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+
+      <Grid Grid.Column="1" Margin="20" RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="14">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+          <ComboBox Name="Materials" HorizontalAlignment="Stretch" />
+          <TextBlock Name="ExactLabel" Grid.Column="1" Classes="dim" VerticalAlignment="Center" />
+          <ColorPicker Name="Picker" Grid.Column="2" IsAlphaEnabled="False" IsAlphaVisible="False" />
+          <Button Name="SettingsButton" Grid.Column="3" Classes="flat" Padding="8" CornerRadius="8">
+            <PathIcon Width="16" Height="16" Data="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z" />
+          </Button>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1"><WrapPanel Name="Swatches" /></ScrollViewer>
+
+        <StackPanel Name="Nearest" Grid.Row="2" Orientation="Horizontal" Spacing="8">
+          <Ellipse Name="NearestDot" Width="14" Height="14" />
+          <TextBlock Name="NearestText" Classes="dim" FontSize="12" />
+        </StackPanel>
+
+        <Border Grid.Row="3" Background="#0DFFFFFF" CornerRadius="10" Padding="12">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+              <Ellipse Name="StatusDot" Width="10" Height="10" VerticalAlignment="Center" />
+              <TextBlock Name="Status" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <Button Name="StopButton" Grid.Column="2" />
+            </Grid>
+            <ProgressBar Name="Progress" Maximum="1" />
+          </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10">
+          <Button Name="ReadButton" Classes="flat">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="2" StrokeLineCap="Round"
+                    Stroke="{Binding #ReadButton.Foreground}"
+                    Data="M3,9 A5,5 0 0 1 3,15 M7,6 A9,9 0 0 1 7,18 M11,3 A13,13 0 0 1 11,21" />
+              <TextBlock Name="ReadText" FontWeight="SemiBold" />
+            </StackPanel>
+          </Button>
+          <Button Name="WriteButton" Grid.Column="1" Classes="flat">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Width="15" Height="15" Stretch="Uniform" Fill="{Binding #WriteButton.Foreground}"
+                    Data="M3,17.25V21h3.75L17.81,9.94l-3.75-3.75L3,17.25z M20.71,7.04c0.39-0.39,0.39-1.02,0-1.41l-2.34-2.34c-0.39-0.39-1.02-0.39-1.41,0l-1.83,1.83l3.75,3.75L20.71,7.04z" />
+              <TextBlock Name="WriteText" FontWeight="SemiBold" />
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <Border Name="Confirm" Background="#B0000000" IsVisible="False">
+      <Border Background="#252B37" CornerRadius="14" Padding="24" Width="380" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Name="ConfirmTitle" FontSize="17" FontWeight="SemiBold" />
+          <TextBlock Name="ConfirmText" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Name="ConfirmCancel" Classes="flat" />
+            <Button Name="ConfirmWrite" Grid.Column="1" Classes="flat prominent" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Panel>
+</Window>

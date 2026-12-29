@@ -1,0 +1,76 @@
+# AI assistants
+.claude/
+.claude.json
+.mcp.json
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.gemini/
+.codex/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.aider*
+.continue/
+.github/copilot-instructions.md
+
+# macOS app build
+TagMySpool.app/
+*.dSYM/
+
+# Windows app build
+windows/bin/
+windows/obj/
+/TagMySpool.exe
+windows/Resources/
+
+# Release files
+/dist/
+
+# Firmware build
+.pio/
+
+# Tag dumps, downloaded separately (see README)
+library/
+
+# Tests, experiments and other local files
+/bambu_rfid/
+/result.json
+test/
+tests/
+tmp/
+*.tmp
+*.log
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+.vs/
+*.user
+*.xcuserstate
+xcuserdata/
+*.swp
+*~
+
+# Operating systems
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Secrets
+.env
+.env.*
+*.pem
+*.p12
+*.pfx

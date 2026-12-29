@@ -2,7 +2,7 @@
 
 Read Bambu Lab filament RFID tags, and write your own, with a cheap ESP32 and RC522 reader and a simple desktop app for macOS or Windows.
 
-<p align="center"><img src="images/reader.png" width="560" alt="3D render of the closed reader with a round tag on the circle"></p>
+<p align="center"><img src="images/photo-closed.jpg" width="560" alt="The finished reader in its 3D-printed case, white with a green circle on the lid"></p>
 
 ## What is it for?
 
@@ -73,27 +73,31 @@ The order of the pins on your boards may differ: follow the printed labels, not 
 
 ## 3D-printed case
 
-The `case/` folder has an optional case, about 67 × 46 × 31 mm. The RC522 sits under the lid and the ESP32 at the bottom, with an opening for the USB-C plug. The lid snaps on without screws, and the circle on top shows where to place the tag.
+The `case/` folder has an optional case, about 67 × 49 × 31 mm. The RC522 sits under the lid and the ESP32 at the bottom, with an opening for the USB-C plug. The lid snaps on with four flexible tabs, without screws, and the circle on top shows where to place the tag.
 
 - **`case.3mf`** has everything ready on one plate: the base, and the lid with its two-color design, plus print settings for a P1S. It is also among the files of the [latest release](https://github.com/masgar/TagMySpool/releases/latest).
 - The **`.stl`** files are the separate parts: base, lid (`case_coperchio.stl`) and lid design (`case_logo.stl`).
 
-Measure your boards before printing, because RC522 modules vary slightly. There are 19 mm under the RC522 for the ESP32 and the jumper wires. The ESP32 snaps in behind a small flexible clip.
+Measure your boards before printing, because RC522 modules vary slightly. There are 19 mm under the RC522 for the ESP32 and the jumper wires. The ESP32 rests on a raised strip in the middle, with 4 mm of free space underneath, so the solder joints along its edges touch nothing. Two springs hold its back end and adapt to small differences in board size.
 
 ### Putting it together
 
 ![Animation of the assembly, from the wires to the lid](images/assembly.gif)
 
 1. **Connect the seven wires** first. If you solder them, do it outside the case, because the iron would melt the plastic.
-2. **Snap in the ESP32-S3 Zero**: USB-C into the opening first, then press the other end down behind the clip.
+2. **Snap in the ESP32-S3 Zero**: USB-C into the opening first, then press the other end down until the two springs click over its edge. To remove it, push the springs back.
 3. **Lay the RC522 on the four posts**, components facing up and wires tucked underneath.
-4. **Press the lid on** until it snaps, with the circle over the antenna.
+4. **Press the lid on** until its four tabs click, with the circle over the antenna. To open it, pry at the notch on the side opposite the USB-C.
+
+| Closed, with a tag on top | Open, with the RC522 in place |
+| --- | --- |
+| ![3D render of the closed reader with a round tag on the circle](images/reader.png) | ![Photo of the open case: the RC522 rests on its posts, with the four openings for the lid tabs](images/photo-inside.jpg) |
 
 | Parts | Inside |
 | --- | --- |
 | ![Exploded view with the name of each part](images/exploded.png) | ![The two boards connected by seven wires, with the base see-through](images/inside.png) |
 
-These pictures are 3D renders with simplified boards, so yours may look a little different.
+The two photos show the finished reader. The other pictures and the animation are 3D renders with simplified boards, so yours may look a little different.
 
 ## Installation
 
